@@ -5,17 +5,27 @@ custom statusline for claude code that shows context + meow.
 ```
 my-project > main │ ✔+5 -2 │ +12 -3
 
-Opus 4.5 │ (°⩊°) 73% │ ↓2.1k / ↑340
+Opus 4.8 │ (°ω°) 73% │ ↓2.1k / ↑340
 ```
 
 ## install
 
 ### macos / linux
 
-requires jq. [install jq](#installing-jq) if u dont have it.
+requires jq and git. [install jq](#installing-jq) if u dont have it.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/earthnetonline/earth-statusline/main/install.sh | bash
+```
+
+thats it — the installer adds `statusLine` to `~/.claude/settings.json` for u
+(backing it up first, and never overwriting a statusLine u already have), then
+smoke-tests the result. restart claude code.
+
+if u'd rather wire it up urself:
+
+```bash
+curl -fsSL .../install.sh | bash -s -- --no-settings
 ```
 
 then add to `~/.claude/settings.json`:
@@ -28,6 +38,8 @@ then add to `~/.claude/settings.json`:
   }
 }
 ```
+
+other flags: `--dir PATH` to install somewhere other than `~/.earth-statusline`.
 
 ### windows
 
@@ -51,9 +63,9 @@ restart claude code. done.
 
 | face | mood |
 |------|------|
-| `(°⩊°)` | happy (>50% context) |
-| `(>⩊<)` | not so happy (20-50%) |
-| `(×⩊×)` | not happy (<20%) |
+| `(°ω°)` | happy (>50% context) |
+| `(>ω<)` | not so happy (20-50%) |
+| `(×ω×)` | not happy (<20%) |
 
 moods are normalized against claudes 22% auto-compact threshold.
 
@@ -68,8 +80,23 @@ moods are normalized against claudes 22% auto-compact threshold.
 │   ├── git.sh
 │   └── utils.sh
 ├── install.sh            # bash installer
-└── install.ps1           # powershell installer
+├── install.ps1           # powershell installer
+└── test/verify.sh        # test suite
 ```
+
+## development
+
+```bash
+./test/verify.sh
+```
+
+covers path resolution (incl. symlinked + chained installs), malformed input,
+git edge cases, context math, and the installer itself against a throwaway
+`$HOME`. it needs to exit 0 before anything ships.
+
+a statusline that breaks prints *nothing* — theres no error to google. so the
+rule here is: never die, never show wrong data. if u find a case where it does
+either, thats a bug worth a test.
 
 ## installing jq
 
