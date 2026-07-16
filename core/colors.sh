@@ -2,6 +2,9 @@
 # Earth Status Line - Color Palette
 # Muted, subtle, almost grayscale with hints of color
 # Using true color (24-bit): \033[38;2;R;G;Bm
+#
+# Consumed by the adapters after sourcing, which static analysis can't see.
+# shellcheck disable=SC2034
 
 C_DIR='\033[38;2;136;136;136m'      # Medium gray #888888
 C_BRANCH='\033[38;2;122;130;118m'   # Muted sage-gray #7A8276
