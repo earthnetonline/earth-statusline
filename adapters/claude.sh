@@ -52,7 +52,12 @@ fi
 # current_usage is absent as often as not; -1 means "no context data".
 fields=$(jq -r --arg us "$US" '
     [ .workspace.current_dir // ""
-    , .model.display_name // .model.id // "unknown"
+    , ( # The two everyday modes show their mode name in place of the model name:
+        # Fable is "gangsta", Opus is "sup". Any other model keeps its own name.
+        (.model.id // "" | tostring) as $id
+        | if   ($id | test("fable")) then "gangsta"
+          elif ($id | test("opus"))  then "sup"
+          else .model.display_name // .model.id // "unknown" end )
     , .context_window.total_input_tokens // 0
     , .context_window.total_output_tokens // 0
     , ( if .context_window.current_usage == null then -1
